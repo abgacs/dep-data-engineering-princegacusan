@@ -187,3 +187,14 @@ erDiagram
   * **Table Grain:** `1 row = 1 hourly observation for Makati City` (UTC hourly floor).
   * **Primary Key (PK):** `observation_id` (Composite surrogate hash: `makati_<timestamp>`).
   * **Join Mechanics:** Full/outer join between raw feeds on `observation_timestamp_utc`.
+
+## Milestone 4 — Exploratory Data Analysis & Initial Insights
+
+- **Analysis Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/01_eda_and_insights.ipynb)
+- **Dataset:** `data/processed/makati_air_weather_hourly.csv` (`n = 2` hourly snapshots as of baseline run)
+- **Phase 5 Track Declared:** **Path B — Advanced EDA & Stakeholder Track**
+
+### Key Findings (Baseline Snapshot)
+- **Pipeline verification:** The ETL pipeline (`scripts/ingest.py` → `scripts/transform.py`) produces clean, validated hourly air-quality and weather data ready for analysis.
+- **Observed variation:** Across the initial `n = 2` snapshots, **AQI** ranged from **17 to 43**, **PM2.5** from **13 to 34 µg/m³**, and **wind speed** from **2.57 to 3.64 m/s**, split between `Clouds` (`n = 1`) and `Clear` (`n = 1`).
+- **Analytical caution:** Because `n = 2` is an exploratory baseline with no traffic or emission covariates, no formal hypothesis tests or causal claims are made. All charts follow an **Observation → Implication → Possible Action** structure for Makati residents, commuters, and local planners.
