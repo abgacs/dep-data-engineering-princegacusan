@@ -1,0 +1,52 @@
+{
+  "_ingestion_metadata": {
+    "source_name": "openweather",
+    "source_url": "https://api.openweathermap.org/data/2.5/weather",
+    "fetched_at_utc": "2026-10-07T13:58:40.885029+00:00",
+    "ingestion_path": "Path A — API (Hardened with Retries)"
+  },
+  "raw_response": {
+    "coord": {
+      "lon": 121.0244,
+      "lat": 14.5547
+    },
+    "weather": [
+      {
+        "id": 800,
+        "main": "Clear",
+        "description": "clear sky",
+        "icon": "01n"
+      }
+    ],
+    "base": "stations",
+    "main": {
+      "temp": 27.87,
+      "feels_like": 31.21,
+      "temp_min": 27.87,
+      "temp_max": 27.87,
+      "pressure": 1014,
+      "humidity": 76,
+      "sea_level": 1014,
+      "grnd_level": 1013
+    },
+    "visibility": 10000,
+    "wind": {
+      "speed": 3.37,
+      "deg": 101,
+      "gust": 4.07
+    },
+    "clouds": {
+      "all": 3
+    },
+    "dt": 1791381522,
+    "sys": {
+      "country": "PH",
+      "sunrise": 1791323152,
+      "sunset": 1791366098
+    },
+    "timezone": 28800,
+    "id": 1703417,
+    "name": "Makati City",
+    "cod": 200
+  }
+}

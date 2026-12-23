@@ -187,3 +187,7 @@ erDiagram
   * **Table Grain:** `1 row = 1 hourly observation for Makati City` (UTC hourly floor).
   * **Primary Key (PK):** `observation_id` (Composite surrogate hash: `makati_<timestamp>`).
   * **Join Mechanics:** Full/outer join between raw feeds on `observation_timestamp_utc`.
+
+
+## Phase 5 Track
+- **Declared Path:** Path A *(or Path B — whichever track you are taking for Week 17+)*
