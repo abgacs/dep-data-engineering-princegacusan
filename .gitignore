@@ -23,5 +23,7 @@ Thumbs.db
 # Ignore log files
 *.log
 
-Remove-Item -Recurse -Force .ipynb_checkpoints, notebooks/.ipynb_checkpoints -ErrorAction SilentlyContinue
-Add-Content .gitignore "`n.ipynb_checkpoints/"
+#Ignore .ipynb checkpoint
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.ipynb_checkpoints
