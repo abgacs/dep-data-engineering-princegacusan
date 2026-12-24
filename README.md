@@ -190,11 +190,14 @@ erDiagram
 
 ## Milestone 4 — Exploratory Data Analysis & Insights
 
-- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/notebooks/01_eda_and_insights.ipynb)
+- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/01_eda_and_insights.ipynb)
+- **Dataset:** `data/processed/makati_air_weather_hourly.csv` (**n = 744** hourly observations, `2026-11-23` to `2026-12-23`, UTC) backfilled via Open-Meteo Air Quality and Historical Weather APIs (`scripts/backfill_history.py`).
 - **Key Highlights:**
-  - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear` vs. `Clouds` conditions, explicitly noting the `n = 2` sample size limit and missing confounders.
+  - **Reproducibility:** Uses a relative `Path.cwd()` parent-traversal loader (no hardcoded local paths), `.ipynb_checkpoints/` excluded via `.gitignore`, and saved outputs after **Kernel → Restart & Run All**.
+  - **Summary & Distributions (`n = 744`):** `aqi` 19.0–50.0 (mean **31.05**, median **30.00**, IQR **9.00**), `pm25` 1.5–13.1 µg/m³ (mean **5.40**, median **5.10**), `wind_speed_mps` 0.00–5.76 m/s (mean **1.86**, median **1.56**), and weather mode `Clear` (**357**, 48.0%) ahead of `Clouds` (**238**, 32.0%) and `Rain` (**149**, 20.0%).
+  - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear`, `Clouds`, and `Rain`, explicitly noting unmeasured confounders (traffic, wind direction, construction, regional haze, and grid/model bias) and single-month scope.
   - **Insights & Storytelling (Week 16):** Chart takeaways structured in the **Observation → Implication → Possible Action** format with a concluding summary.
-- **Phase 5 Track Selected:** **Path B — Advanced EDA & Stakeholder Track** (chosen to avoid overfitting or overclaiming on the small `n = 2` exploratory baseline).
+- **Phase 5 Track Selected:** **Path B — Advanced EDA & Stakeholder Track** (chosen to avoid overfitting or overclaiming on observational air-quality data).
 
 ---
 
@@ -203,9 +206,9 @@ erDiagram
 This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track)** for the Makati City Air Quality & Weather Monitoring project. All outputs are reproducible from the command line without manual steps.
 
 ### Key Deliverables
-- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
-- **Pipeline Script:** [`scripts/analyze_path_b.py`](scripts/analyze_path_b.py) (reproducible CLI script that exports all tables to `output/`)
-- **KPI Definitions:** [`output/kpi_definitions.csv`](output/kpi_definitions.csv) (4 KPIs with numerator, denominator, formula, and target)
+- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
+- **Pipeline Script:** [`scripts/analyze_path_b.py`](scripts/analyze_path_b.py) (reproducible CLI script that exports all tables to `output/` on `n = 744`)
+- **KPI Definitions:** [`output/kpi_definitions.csv`](output/kpi_definitions.csv) (4 KPIs with numerator, denominator, formula, and target — Elevated PM2.5 Rate **0.0%**, Good AQI Share **100.0%**, Low-Wind Risk Share **82.9%**, Data Completeness **100.0%**)
 - **Segmentation Tables:**
   - [`output/segment_weather.csv`](output/segment_weather.csv)
   - [`output/segment_time_period.csv`](output/segment_time_period.csv)
@@ -215,6 +218,7 @@ This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track
 ### Reproducible Run Order
 Run these commands from the project root in sequence:
 ```powershell
+python scripts/backfill_history.py
 python scripts/ingest.py
 python scripts/transform.py
 python scripts/analyze_path_b.py

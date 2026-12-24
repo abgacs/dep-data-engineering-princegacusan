@@ -1,5 +1,0 @@
-kpi_name,numerator,denominator,value,formula,target
-Elevated PM2.5 Rate (%),1,2,50.0,(hours with pm25 > 15 ug/m3) / (total valid hours) * 100,< 20%
-Good AQI Share (%),2,2,100.0,(hours with aqi <= 50) / (total valid hours) * 100,>= 80%
-Low-Wind Risk Share (%),1,2,50.0,(hours with wind_speed_mps < 3.0 m/s) / (total valid hours) * 100,Monitor only
-Data Completeness (%),2,2,100.0,"(rows with non-null aqi, pm25, wind_speed_mps) / (total rows) * 100",>= 95%

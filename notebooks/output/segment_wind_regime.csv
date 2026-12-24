@@ -1,3 +1,0 @@
-wind_regime,n,avg_aqi,avg_pm25
-Breezy (>= 3 m/s),1,43.0,34.0
-Calm (< 3 m/s),1,17.0,13.0
