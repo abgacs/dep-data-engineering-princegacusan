@@ -194,7 +194,7 @@ erDiagram
 - **Dataset:** `data/processed/makati_air_weather_hourly.csv` (**n = 744** hourly observations, `2026-11-23` to `2026-12-23`, UTC) backfilled via Open-Meteo Air Quality and Historical Weather APIs (`scripts/backfill_history.py`).
 - **Key Highlights:**
   - **Reproducibility:** Uses a relative `Path.cwd()` parent-traversal loader (no hardcoded local paths), `.ipynb_checkpoints/` excluded via `.gitignore`, and saved outputs after **Kernel → Restart & Run All**.
-  - **Summary & Distributions (`n = 744`):** `aqi` 19.0–50.0 (mean **31.05**, median **30.00**, IQR **9.00**), `pm25` 1.5–13.1 µg/m³ (mean **5.40**, median **5.10**), `wind_speed_mps` 0.00–5.76 m/s (mean **1.86**, median **1.56**), and weather mode `Clear` (**357**, 48.0%) ahead of `Clouds` (**238**, 32.0%) and `Rain` (**149**, 20.0%).
+  - **Summary & Distributions (`n = 744`):** `aqi` 19.0–50.0 (mean **31.05**, median **30.00**, AQR **9.00**), `pm25` 1.5–13.1 µg/m³ (mean **5.40**, median **5.10**), `wind_speed_mps` 0.00–5.76 m/s (mean **1.86**, median **1.56**), and weather mode `Clear` (**357**, 48.0%) ahead of `Clouds` (**238**, 32.0%) and `Rain` (**149**, 20.0%).
   - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear`, `Clouds`, and `Rain`, explicitly noting unmeasured confounders (traffic, wind direction, construction, regional haze, and grid/model bias) and single-month scope.
   - **Insights & Storytelling (Week 16):** Chart takeaways structured in the **Observation → Implication → Possible Action** format with a concluding summary.
 - **Phase 5 Track Selected:** **Path B — Advanced EDA & Stakeholder Track** (chosen to avoid overfitting or overclaiming on observational air-quality data).
