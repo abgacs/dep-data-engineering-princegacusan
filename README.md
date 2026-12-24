@@ -187,3 +187,34 @@ erDiagram
   * **Table Grain:** `1 row = 1 hourly observation for Makati City` (UTC hourly floor).
   * **Primary Key (PK):** `observation_id` (Composite surrogate hash: `makati_<timestamp>`).
   * **Join Mechanics:** Full/outer join between raw feeds on `observation_timestamp_utc`.
+
+## Milestone 4 — Exploratory Data Analysis & Insights
+
+- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/01_eda_and_insights.ipynb)
+- **Key Highlights:**
+  - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear` vs. `Clouds` conditions, explicitly noting the `n = 2` sample size limit and missing confounders.
+  - **Insights & Storytelling (Week 16):** Chart takeaways structured in the **Observation → Implication → Possible Action** format with a concluding summary.
+- **Phase 5 Track Selected:** **Path B — Advanced EDA & Stakeholder Track** (chosen to avoid overfitting or overclaiming on the small `n = 2` exploratory baseline).
+
+---
+
+## Milestone 5 — Path B: Advanced EDA, KPIs & Stakeholder Brief
+
+This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track)** for the Makati City Air Quality & Weather Monitoring project. All outputs are reproducible from the command line without manual steps.
+
+### Key Deliverables
+- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
+- **Pipeline Script:** [`scripts/analyze_path_b.py`](scripts/analyze_path_b.py) (reproducible CLI script that exports all tables to `output/`)
+- **KPI Definitions:** [`output/kpi_definitions.csv`](output/kpi_definitions.csv) (4 KPIs with numerator, denominator, formula, and target)
+- **Segmentation Tables:**
+  - [`output/segment_weather.csv`](output/segment_weather.csv)
+  - [`output/segment_time_period.csv`](output/segment_time_period.csv)
+  - [`output/segment_wind_regime.csv`](output/segment_wind_regime.csv)
+- **Stakeholder Brief:** Included as **Section 3** of `notebooks/02_path_b_stakeholder_analysis.ipynb` (plain-language, 1-page format with prioritized actions and clear owners)
+
+### Reproducible Run Order
+Run these commands from the project root in sequence:
+```powershell
+python scripts/ingest.py
+python scripts/transform.py
+python scripts/analyze_path_b.py
