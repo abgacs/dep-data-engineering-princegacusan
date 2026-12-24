@@ -190,7 +190,7 @@ erDiagram
 
 ## Milestone 4 — Exploratory Data Analysis & Insights
 
-- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/01_eda_and_insights.ipynb)
+- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/notebooks/01_eda_and_insights.ipynb)
 - **Key Highlights:**
   - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear` vs. `Clouds` conditions, explicitly noting the `n = 2` sample size limit and missing confounders.
   - **Insights & Storytelling (Week 16):** Chart takeaways structured in the **Observation → Implication → Possible Action** format with a concluding summary.
@@ -203,7 +203,7 @@ erDiagram
 This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track)** for the Makati City Air Quality & Weather Monitoring project. All outputs are reproducible from the command line without manual steps.
 
 ### Key Deliverables
-- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
+- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
 - **Pipeline Script:** [`scripts/analyze_path_b.py`](scripts/analyze_path_b.py) (reproducible CLI script that exports all tables to `output/`)
 - **KPI Definitions:** [`output/kpi_definitions.csv`](output/kpi_definitions.csv) (4 KPIs with numerator, denominator, formula, and target)
 - **Segmentation Tables:**
