@@ -1,30 +1,26 @@
 """
-Backfill 30 days of hourly Makati City air quality & weather history.
+Backfill hourly Makati City air quality & weather history for the pinned
+2026-11-23 to 2026-12-23 (UTC) baseline window.
 Sources (no API keys required):
-  - Open-Meteo Air Quality History API (PM2.5, PM10, NO2, CO, US AQI)
-  - Open-Meteo Historical Weather API (temp, humidity, wind speed, WMO weather code)
+- Open-Meteo Air Quality History API (PM2.5, PM10, NO2, CO, US AQI)
+- Open-Meteo Historical Weather API (temp, humidity, wind speed, WMO weather code)
 """
 
 import json
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
 import pandas as pd
 import requests
 
 LAT = 14.5547
 LON = 121.0244
-DAYS_BACK = 30
 
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-end_dt = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) - timedelta(days=1)
-start_dt = end_dt - timedelta(days=DAYS_BACK)
-start_date_str = start_dt.strftime("%Y-%m-%d")
-end_date_str = end_dt.strftime("%Y-%m-%d")
+start_date_str = "2026-11-23"
+end_date_str = "2026-12-23"
 
 print(f"Fetching hourly history from {start_date_str} to {end_date_str} (UTC)...")
 
