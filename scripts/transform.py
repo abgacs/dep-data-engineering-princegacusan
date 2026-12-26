@@ -7,7 +7,7 @@ import numpy as np
 
 RAW_DIR = os.path.join("data", "raw")
 PROCESSED_DIR = os.path.join("data", "processed")
-OUTPUT_FILE = os.path.join("data", "processed", "makati_air_weather_hourly.csv")
+OUTPUT_FILE = os.path.join("data", "processed", "makati_live_snapshots.csv")
 
 def discover_and_load_json_files():
     """Recursively discover and return list of (filepath, payload) tuples."""

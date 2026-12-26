@@ -1,0 +1,5 @@
+observation_id,location_name,latitude,longitude,observation_timestamp_utc,aqi,pm25,pm10,no2,co,temperature_celsius,feels_like_celsius,humidity_pct,pressure_hpa,weather_condition,wind_speed_mps,ingested_at_utc
+makati_2026-09-12T04:00:00Z,Makati,14.5547,121.0244,2026-09-12T04:00:00Z,17.0,13.0,3.0,0.2,0.9,29.91,34.82,70,1013,Clouds,2.57,2026-09-12T04:19:10.299957+00:00
+makati_2026-10-07T13:00:00Z,Makati,14.5547,121.0244,2026-10-07T13:00:00Z,43.0,34.0,19.0,1.1,1.5,28.03,31.57,76,1014,Clear,3.64,2026-10-07T13:53:30.282922+00:00
+makati_2026-12-26T05:00:00Z,Makati,14.5547,121.0244,2026-12-26T05:00:00Z,34.0,34.0,8.0,1.9,3.9,31.33,36.1,62,1013,Clouds,2.24,2026-12-26T05:24:19.324119+00:00
+makati_2026-12-26T06:00:00Z,Makati,14.5547,121.0244,2026-12-26T06:00:00Z,34.0,13.0,7.0,1.0,3.9,30.78,35.38,64,1012,Clouds,2.24,2026-12-26T06:18:02.635498+00:00

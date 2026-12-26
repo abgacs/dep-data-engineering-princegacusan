@@ -1,0 +1,228 @@
+{
+  "_ingestion_metadata": {
+    "source_name": "waqi",
+    "source_url": "https://api.waqi.info/feed/geo:14.5547;121.0244/",
+    "fetched_at_utc": "2026-12-26T05:24:19.324119+00:00",
+    "ingestion_path": "Path A — API (Hardened with Retries)"
+  },
+  "raw_response": {
+    "status": "ok",
+    "data": {
+      "aqi": 34,
+      "idx": 1645,
+      "attributions": [
+        {
+          "url": "http://www.epa.gov.tw/",
+          "name": "TAQM - Taiwan Environmental Protection Agency (行政院環保署－空氣品質監測網)",
+          "logo": "Taiwan-EPA.png"
+        },
+        {
+          "url": "https://waqi.info/",
+          "name": "World Air Quality Index Project"
+        }
+      ],
+      "city": {
+        "geo": [
+          21.958069,
+          120.788928
+        ],
+        "name": "Hengchun, Taiwan (恆春)",
+        "url": "https://aqicn.org/city/taiwan/hengchun",
+        "location": ""
+      },
+      "dominentpol": "pm25",
+      "iaqi": {
+        "co": {
+          "v": 3.9
+        },
+        "dew": {
+          "v": 12
+        },
+        "h": {
+          "v": 67
+        },
+        "no2": {
+          "v": 1.9
+        },
+        "o3": {
+          "v": 33.6
+        },
+        "p": {
+          "v": 1022
+        },
+        "pm10": {
+          "v": 8
+        },
+        "pm25": {
+          "v": 34
+        },
+        "so2": {
+          "v": 0.8
+        },
+        "t": {
+          "v": 18.2
+        },
+        "uvi": {
+          "v": 4
+        },
+        "w": {
+          "v": 5.7
+        },
+        "wg": {
+          "v": 8.7
+        }
+      },
+      "time": {
+        "s": "2026-12-26 13:00:00",
+        "tz": "+08:00",
+        "v": 1798290000,
+        "iso": "2026-12-26T13:00:00+08:00"
+      },
+      "forecast": {
+        "daily": {
+          "pm10": [
+            {
+              "avg": 22,
+              "day": "2026-12-24",
+              "max": 27,
+              "min": 19
+            },
+            {
+              "avg": 44,
+              "day": "2026-12-25",
+              "max": 73,
+              "min": 19
+            },
+            {
+              "avg": 57,
+              "day": "2026-12-26",
+              "max": 73,
+              "min": 46
+            },
+            {
+              "avg": 45,
+              "day": "2026-12-27",
+              "max": 46,
+              "min": 41
+            },
+            {
+              "avg": 34,
+              "day": "2026-12-28",
+              "max": 46,
+              "min": 28
+            },
+            {
+              "avg": 20,
+              "day": "2026-12-29",
+              "max": 28,
+              "min": 19
+            },
+            {
+              "avg": 17,
+              "day": "2026-12-30",
+              "max": 19,
+              "min": 10
+            },
+            {
+              "avg": 24,
+              "day": "2026-12-31",
+              "max": 29,
+              "min": 7
+            }
+          ],
+          "pm25": [
+            {
+              "avg": 21,
+              "day": "2026-12-24",
+              "max": 34,
+              "min": 18
+            },
+            {
+              "avg": 106,
+              "day": "2026-12-25",
+              "max": 138,
+              "min": 21
+            },
+            {
+              "avg": 100,
+              "day": "2026-12-26",
+              "max": 138,
+              "min": 68
+            },
+            {
+              "avg": 68,
+              "day": "2026-12-27",
+              "max": 68,
+              "min": 68
+            },
+            {
+              "avg": 68,
+              "day": "2026-12-28",
+              "max": 68,
+              "min": 68
+            },
+            {
+              "avg": 34,
+              "day": "2026-12-29",
+              "max": 61,
+              "min": 21
+            },
+            {
+              "avg": 23,
+              "day": "2026-12-30",
+              "max": 30,
+              "min": 21
+            },
+            {
+              "avg": 65,
+              "day": "2026-12-31",
+              "max": 81,
+              "min": 20
+            }
+          ],
+          "uvi": [
+            {
+              "avg": 0,
+              "day": "2026-12-25",
+              "max": 0,
+              "min": 0
+            },
+            {
+              "avg": 1,
+              "day": "2026-12-26",
+              "max": 3,
+              "min": 0
+            },
+            {
+              "avg": 1,
+              "day": "2026-12-27",
+              "max": 3,
+              "min": 0
+            },
+            {
+              "avg": 1,
+              "day": "2026-12-28",
+              "max": 3,
+              "min": 0
+            },
+            {
+              "avg": 1,
+              "day": "2026-12-29",
+              "max": 4,
+              "min": 0
+            },
+            {
+              "avg": 1,
+              "day": "2026-12-30",
+              "max": 4,
+              "min": 0
+            }
+          ]
+        }
+      },
+      "debug": {
+        "sync": "2026-12-26T14:10:55+09:00"
+      }
+    }
+  }
+}

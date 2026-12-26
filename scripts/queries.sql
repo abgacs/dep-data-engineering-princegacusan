@@ -19,7 +19,7 @@ SELECT
     END AS aqi_category,
     COUNT(*) AS total_hours,
     ROUND(AVG(pm25), 2) AS avg_pm25_ugm3,
-    ROUND(AVG(temperature_celsius), 1) AS avg_temp_celsius
+    ROUND(AVG(temp_c), 1) AS avg_temp_celsius
 FROM makati_air_weather_hourly
 GROUP BY aqi_category
 ORDER BY aqi_category;
@@ -49,14 +49,14 @@ ORDER BY avg_pm25_ugm3 DESC;
 -- Identify peak pollution exposure hours during the day to support
 -- public health advisories and urban traffic planning.
 -- ---------------------------------------------------------------------
-SELECT 
-    EXTRACT(HOUR FROM observation_timestamp_utc) AS hour_of_day_utc,
+SELECT
+    EXTRACT_HOUR(timestamp_utc) AS hour_of_day_utc,
     COUNT(*) AS total_records,
     ROUND(AVG(aqi), 1) AS avg_aqi,
     ROUND(AVG(pm25), 2) AS avg_pm25,
     ROUND(AVG(pm10), 2) AS avg_pm10,
     ROUND(AVG(wind_speed_mps), 2) AS avg_wind_speed_mps
 FROM makati_air_weather_hourly
-WHERE observation_timestamp_utc IS NOT NULL
+WHERE timestamp_utc IS NOT NULL
 GROUP BY hour_of_day_utc
-ORDER BY hour_of_day_utc ASC;
+ORDER BY hour_of_day_utc ASC

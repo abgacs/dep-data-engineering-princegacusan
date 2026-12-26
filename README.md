@@ -46,14 +46,14 @@ The dashboard should help the audience quickly see a centralized dashboard that 
 * Why it could still work: It provides the critical meteorological context (e.g., wind speed and humidity) that influences air quality. Even if air quality sensor data has gaps, weather trends help explain general pollutant dispersion patterns.
 * Known limitations: Data is derived from regional weather models and interpolation rather than street-level sensors; free tier has daily request limits; does not contain air quality data, only meteorological context.
 
-### Data Ingestion Strategy
+### Data Ingestion 
 
 To ensure a continuous, automated flow of data without manual intervention, the ingestion architecture is designed as follows:
 
-*   **Ingestion Architecture:** Scheduled Batch Processing.
-*   **Frequency:** Hourly ingestion cadence. Since the WAQI station broadcasts hourly sensor updates and weather attributes shift incrementally, polling both endpoints once every 60 minutes optimizes API limits while keeping the engine current.
-*   **Ingestion Mechanism:** A dedicated Python extraction script (`scripts/extract.py`) leverages the standard `requests` library to handle HTTP GET protocols. It securely queries both endpoints using environment variables (`.env`) for authorization tokens.
-*   **Storage Target (Raw Layer):** Every successful API hit writes an immutable, timestamped file into the `data/raw/` directory (e.g., `data/raw/waqi_makati_20260718_1800.json`). Retaining the exact unedited structural response guarantees that we can rerun structural data transformations if our processing rules alter down the road.
+- **Ingestion Architecture:** Scheduled Batch Processing.
+- **Frequency:** Hourly ingestion cadence. Since the WAQI station broadcasts hourly sensor updates and weather attributes shift incrementally, polling both endpoints once every 60 minutes optimizes API limits while keeping the engine current.
+- **Ingestion Mechanism:** A dedicated Python ingestion script (`scripts/ingest.py`) uses `requests` with retry handling to query both endpoints using environment variables (`.env`) for authorization tokens.
+- **Storage Target (Raw Layer):** Every successful API hit writes an immutable, timestamped file into `data/raw/` (for example, `data/raw/waqi_makati_20260718_1800.json`). Retaining the unedited structural response supports reprocessing if transformation rules change.
 
 ## Milestone 2 — Data Collection & Ingestion 
 
@@ -94,12 +94,16 @@ For full details on field definitions, units, nested schema structures, and data
    ```Code snippet
    WAQI_API_KEY=your_waqi_key_here
    OPENWEATHER_API_KEY=your_openweather_key_here
+
+3. **Backfill the historical baseline first (n = 744, 2026-11-23 to 2026-12-23, UTC):**
+   ```bash
+   python scripts/backfill_history.py
    
-3. **Run the ingestion script:**
+4. **Run live ingestion script:**
    ```bash
    python scripts/ingest.py
 
-4. **Run the transformation script:**
+5. **Run the transformation script:**
    ```bash
    python scripts/transform.py
 
@@ -118,13 +122,10 @@ The project addresses three core analytical business questions using ANSI SQL qu
 
 ---
 
-## How to Run the SQL Queries
+### How to Run the SQL Queries
+Execute the business queries in `scripts/queries.sql` locally using the SQLite runner script
 
-You can execute all business queries locally using the automated SQLite runner script.
-
-### Prerequisites
-Ensure Python 3.8+ and Pandas are installed:
-1. **Install dependencies:**
+1. Install dependencies:
    ```bash
    pip install pandas
 
@@ -132,12 +133,14 @@ Ensure Python 3.8+ and Pandas are installed:
    ```bash
    python scripts/run_queries.py
 
-This loads the processed CSV into an in-memory DuckDB database and executes analytical SQL queries to answer core business questions.
+Loads data/processed/makati_air_weather_hourly.csv into an in-memory DuckDB session and runs the analytical queries defined in scripts/queries.sql.
 
 ## Entity-Relationship Diagram (ERD) & Schema Plan
 
 ### Entity Relationship Diagram
-
+```markdown
+  - **Storage Location:** `data/processed/makati_air_weather_hourly.csv` (historical backfill baseline; live snapshot transforms write to `data/processed/makati_live_snapshots.csv`)
+  
 ```mermaid
 erDiagram
     RAW_WAQI_PAYLOAD {
@@ -188,36 +191,37 @@ erDiagram
   * **Primary Key (PK):** `observation_id` (Composite surrogate hash: `makati_<timestamp>`).
   * **Join Mechanics:** Full/outer join between raw feeds on `observation_timestamp_utc`.
 
-## Milestone 4 — Exploratory Data Analysis & Insights
+### Section 4: Milestone 4 — Exploratory Data Analysis & Insights 
 
-- **Notebook:** [`notebooks/01_eda_and_insights.ipynb`](notebooks/01_eda_and_insights.ipynb)
-- **Dataset:** `data/processed/makati_air_weather_hourly.csv` (**n = 744** hourly observations, `2026-11-23` to `2026-12-23`, UTC) backfilled via Open-Meteo Air Quality and Historical Weather APIs (`scripts/backfill_history.py`).
+```markdown
+## Milestone 4 — Exploratory Data Analysis & Insights
+- **Notebook:** `notebooks/01_eda_and_insights.ipynb`
+- **Dataset:** `data/processed/makati_air_weather_hourly.csv` (`n = 744` hourly observations, `2026-11-23` to `2026-12-23`, UTC) backfilled via Open-Meteo Air Quality and Historical Weather APIs (`scripts/backfill_history.py`).
 - **Key Highlights:**
-  - **Reproducibility:** Uses a relative `Path.cwd()` parent-traversal loader (no hardcoded local paths), `.ipynb_checkpoints/` excluded via `.gitignore`, and saved outputs after **Kernel → Restart & Run All**.
-  - **Summary & Distributions (`n = 744`):** `aqi` 19.0–50.0 (mean **31.05**, median **30.00**, AQR **9.00**), `pm25` 1.5–13.1 µg/m³ (mean **5.40**, median **5.10**), `wind_speed_mps` 0.00–5.76 m/s (mean **1.86**, median **1.56**), and weather mode `Clear` (**357**, 48.0%) ahead of `Clouds` (**238**, 32.0%) and `Rain` (**149**, 20.0%).
-  - **Inference Check (Week 15):** Cautious, non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear`, `Clouds`, and `Rain`, explicitly noting unmeasured confounders (traffic, wind direction, construction, regional haze, and grid/model bias) and single-month scope.
-  - **Insights & Storytelling (Week 16):** Chart takeaways structured in the **Observation → Implication → Possible Action** format with a concluding summary.
-- **Phase 5 Track Selected:** **Path B — Advanced EDA & Stakeholder Track** (chosen to avoid overfitting or overclaiming on observational air-quality data).
+  - **Reproducibility:** Uses a relative `Path.cwd()` parent-traversal loader (no hardcoded local paths), `.ipynb_checkpoints/` excluded via `.gitignore`, and outputs saved after `Kernel → Restart & Run All`.
+  - **Summary & Distributions (`n = 744`):** `aqi` 19.0–50.0 (mean `31.05`, median `30.00`, IQR `9.00`), `pm25` 1.5–13.1 µg/m³ (mean `5.40`, median `5.10`), `wind_speed_mps` 0.00–5.76 m/s (mean `1.86`, median `1.56`), and weather mode `Clear` (357, 48.0%) ahead of `Clouds` (238, 32.0%) and `Rain` (149, 20.0%).
+  - **Inference Check (Week 15):** Non-causal comparison of `wind_speed_mps`, `pm25`, and `aqi` across `Clear`, `Clouds`, and `Rain`, noting unmeasured confounders (traffic, wind direction, construction, regional haze, and grid/model bias) and single-month scope.
+  - **Insights & Storytelling (Week 16):** Chart takeaways structured in `Observation → Implication → Possible Action`.
+- **Phase 5 Track Selected:** Path B — Advanced EDA & Stakeholder Track.
 
 ---
 
 ## Milestone 5 — Path B: Advanced EDA, KPIs & Stakeholder Brief
-
-This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track)** for the Makati City Air Quality & Weather Monitoring project. All outputs are reproducible from the command line without manual steps.
+This repository completes **Phase 5 (Path B — Advanced EDA & Stakeholder Track)** for the Makati City Air Quality & Weather Monitoring project.
 
 ### Key Deliverables
-- **Analysis Notebook:** [`notebooks/02_path_b_stakeholder_analysis.ipynb`](notebooks/02_path_b_stakeholder_analysis.ipynb) (Weeks 17–19: segmentation, KPI tracking, and plain-language stakeholder brief)
-- **Pipeline Script:** [`scripts/analyze_path_b.py`](scripts/analyze_path_b.py) (reproducible CLI script that exports all tables to `output/` on `n = 744`)
-- **KPI Definitions:** [`output/kpi_definitions.csv`](output/kpi_definitions.csv) (4 KPIs with numerator, denominator, formula, and target — Elevated PM2.5 Rate **0.0%**, Good AQI Share **100.0%**, Low-Wind Risk Share **82.9%**, Data Completeness **100.0%**)
+- **Analysis Notebook:** `notebooks/02_path_b_stakeholder_analysis.ipynb` (Weeks 17–19: segmentation, KPI tracking, and stakeholder brief)
+- **Pipeline Script:** `scripts/analyze_path_b.py` (exports tables and figures to `output/` on `n = 744`)
+- **KPI Definitions:** `output/kpi_definitions.csv` (4 KPIs with numerator, denominator, formula, and target — Elevated PM2.5 Rate `0.0%`, Good AQI Share `100.0%`, Low-Wind Risk Share `82.9%`, Data Completeness `100.0%`)
 - **Segmentation Tables:**
-  - [`output/segment_weather.csv`](output/segment_weather.csv)
-  - [`output/segment_time_period.csv`](output/segment_time_period.csv)
-  - [`output/segment_wind_regime.csv`](output/segment_wind_regime.csv)
-- **Stakeholder Brief:** Included as **Section 3** of `notebooks/02_path_b_stakeholder_analysis.ipynb` (plain-language, 1-page format with prioritized actions and clear owners)
+  - `output/segment_weather.csv`
+  - `output/segment_time_period.csv`
+  - `output/segment_wind_regime.csv`
+- **Stakeholder Brief:** Section 3 of `notebooks/02_path_b_stakeholder_analysis.ipynb`
 
 ### Reproducible Run Order
-Run these commands from the project root in sequence:
-```powershell
+Run from the project root in order:
+```bash
 python scripts/backfill_history.py
 python scripts/ingest.py
 python scripts/transform.py
