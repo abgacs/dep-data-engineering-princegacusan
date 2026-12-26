@@ -107,9 +107,9 @@ For full details on field definitions, units, nested schema structures, and data
    ```bash
    python scripts/transform.py
 
--This pulls raw air quality and weather measurements for Makati City and saves the untouched JSON responses wrapped in an `_ingestion_metadata` envelope to `data/raw`.
+This pulls raw air quality and weather measurements for Makati City and saves the untouched JSON responses wrapped in an `_ingestion_metadata` envelope to `data/raw`.
 
--Parses raw JSON files, performs schema alignment and Data Quality checks, and saves the merged hourly dataset to `data/processed/makati_air_weather_hourly.csv`.
+Parses raw JSON files, performs schema alignment and Data Quality checks, and saves the merged hourly dataset to `data/processed/makati_air_weather_hourly.csv`.
 
 
 ## Analytical Business Questions & SQL Queries
@@ -137,10 +137,8 @@ Loads data/processed/makati_air_weather_hourly.csv into an in-memory DuckDB sess
 
 ## Entity-Relationship Diagram (ERD) & Schema Plan
 
-### Entity Relationship Diagram
-```markdown
-  - **Storage Location:** `data/processed/makati_air_weather_hourly.csv` (historical backfill baseline; live snapshot transforms write to `data/processed/makati_live_snapshots.csv`)
-  
+**Storage Location:** `data/processed/makati_air_weather_hourly.csv` (historical backfill baseline; live snapshot transforms write to `data/processed/makati_live_snapshots.csv`)
+
 ```mermaid
 erDiagram
     RAW_WAQI_PAYLOAD {
@@ -191,9 +189,7 @@ erDiagram
   * **Primary Key (PK):** `observation_id` (Composite surrogate hash: `makati_<timestamp>`).
   * **Join Mechanics:** Full/outer join between raw feeds on `observation_timestamp_utc`.
 
-### Section 4: Milestone 4 — Exploratory Data Analysis & Insights 
-
-```markdown
+---
 ## Milestone 4 — Exploratory Data Analysis & Insights
 - **Notebook:** `notebooks/01_eda_and_insights.ipynb`
 - **Dataset:** `data/processed/makati_air_weather_hourly.csv` (`n = 744` hourly observations, `2026-11-23` to `2026-12-23`, UTC) backfilled via Open-Meteo Air Quality and Historical Weather APIs (`scripts/backfill_history.py`).
