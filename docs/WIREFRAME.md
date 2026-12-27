@@ -28,6 +28,8 @@
 | :--- |
 | 100% Good AQI & 82.9% low wind; observational, non-causal baseline (`output/kpi_definitions.csv`). |
 
+---
+
 ## Section 1: Overview (Static KPI Cards)
 
 **KPI 1 — Elevated PM2.5 Rate:** `0.0%` (`0 / 744` hours > 15 µg/m³ WHO 24-hr guideline; Target: `< 20%`)
@@ -73,6 +75,7 @@ Interactive vs. Static: Interactive (hover tooltips with timestamp, AQI, PM2.5, 
 
 **Scope & Limitations:** Observational, single-month baseline sourced from Open-Meteo historical APIs. Unmeasured confounders (traffic density, wind direction, construction, regional haze, and grid/model bias) apply; findings are descriptive, not causal or clinical predictions.
 
+---
 
 ## Required Data Inputs Summary
 
