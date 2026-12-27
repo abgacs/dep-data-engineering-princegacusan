@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My DEP Project</title>
+  <title>MakatiAir Insight: Urban Air Quality & Health Correlation Engine — DEP Project</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
@@ -31,72 +31,128 @@
     }
     .kpi-value { font-size: 1.8rem; font-weight: 700; }
     .kpi-label { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
-    .chart-placeholder {
-      background: #f0f0f0;
+    .kpi-sub { font-size: 0.78rem; color: #777; margin-top: 0.2rem; }
+    .figure-block { margin-top: 1rem; }
+    .figure-block img {
+      width: 100%;
+      height: auto;
       border-radius: 8px;
-      height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #999;
-      font-size: 0.9rem;
-      margin-top: 1rem;
+      border: 1px solid #e5e5e5;
+      display: block;
     }
-    footer { font-size: 0.8rem; color: #999; margin-top: 3rem; }
+    .figure-caption {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 0.4rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0.55rem 0.6rem;
+      text-align: left;
+    }
+    th { color: #444; font-weight: 600; }
+    footer { font-size: 0.8rem; color: #777; margin-top: 3rem; }
   </style>
 </head>
 <body>
 
-  <h1><!-- Replace: Your Project Title --></h1>
-  <p class="subtitle"><!-- Replace: One-sentence description of what this project measures or predicts --></p>
+  <h1>MakatiAir Insight</h1>
+  <p class="subtitle">Reproducible hourly air quality and weather baseline for Makati City (14.5547&deg; N, 121.0244&deg; E) pinned to 2026-11-23 to 2026-12-23 (UTC).</p>
 
   <section>
     <h2>Key Numbers</h2>
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 1 label --></div>
+        <div class="kpi-value">0.0%</div>
+        <div class="kpi-label">Elevated PM2.5 Rate</div>
+        <div class="kpi-sub">0 / 744 hrs &gt; 15 &mu;g/m&sup3;</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 2 label --></div>
+        <div class="kpi-value">100.0%</div>
+        <div class="kpi-label">Good AQI Share</div>
+        <div class="kpi-sub">744 / 744 hrs &le; 50 AQI</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 3 label --></div>
+        <div class="kpi-value">82.9%</div>
+        <div class="kpi-label">Low-Wind Risk Share</div>
+        <div class="kpi-sub">617 / 744 hrs &lt; 3.0 m/s</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">100.0%</div>
+        <div class="kpi-label">Data Completeness</div>
+        <div class="kpi-sub">744 / 744 valid rows</div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2><!-- Replace: Chart or Analysis Title --></h2>
-    <!--
-      Replace this placeholder with an actual chart.
-      Options:
-        - <img> tag pointing to a saved chart in output/figures/
-        - Inline Chart.js or Plotly script
-        - A table of results
-    -->
-    <div class="chart-placeholder">[ Replace with your chart or table ]</div>
+    <h2>Trends &amp; Segmentation</h2>
+    <div class="figure-block">
+      <img src="../output/figures/hourly_aqi_pm25_trend.png" alt="Hourly AQI and PM2.5 trend for Makati City" />
+      <p class="figure-caption">Hourly baseline trend across n = 744 UTC timestamps relative to the 15 &mu;g/m&sup3; WHO 24-hour PM2.5 reference.</p>
+    </div>
+    <div class="figure-block">
+      <img src="../output/figures/segmentation_summary.png" alt="Makati air quality segmentation by weather, time period, and wind regime" />
+      <p class="figure-caption">Segmentation exports from <code>output/segment_weather.csv</code>, <code>output/segment_time_period.csv</code>, and <code>output/segment_wind_regime.csv</code>.</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Segment File</th>
+          <th>Purpose</th>
+          <th>KPI / Scope Guardrail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>output/kpi_definitions.csv</code></td>
+          <td>Overview KPI cards</td>
+          <td>Locked to n = 744 baseline</td>
+        </tr>
+        <tr>
+          <td><code>output/segment_weather.csv</code></td>
+          <td>Weather condition comparison</td>
+          <td>Descriptive group summary</td>
+        </tr>
+        <tr>
+          <td><code>output/segment_time_period.csv</code></td>
+          <td>Diurnal &amp; rush-hour profile</td>
+          <td>~4 AM cleanest; 8&ndash;9 AM &amp; 8&ndash;10 PM rises</td>
+        </tr>
+        <tr>
+          <td><code>output/segment_wind_regime.csv</code></td>
+          <td>Low vs. moderate/high wind</td>
+          <td>Dispersion monitor (&lt; 3.0 m/s)</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <section>
     <h2>Key Findings</h2>
     <ul>
-      <li><!-- Finding 1 --></li>
-      <li><!-- Finding 2 --></li>
-      <li><!-- Finding 3 --></li>
+      <li><strong>No WHO PM2.5 exceedances in the baseline:</strong> 0 of 744 hours exceeded 15 &mu;g/m&sup3;, and 744 of 744 hours remained in the Good AQI band (&le; 50).</li>
+      <li><strong>Frequent low-wind dispersion bottlenecks:</strong> 617 of 744 hours (82.9%) recorded wind speeds below 3.0 m/s, creating conditions where local emissions can accumulate.</li>
+      <li><strong>Predictable diurnal timing:</strong> Readings are typically cleanest near ~4:00 AM, with elevated attention windows around 8&ndash;9 AM and 8&ndash;10 PM (separate from any live snapshot in <code>data/processed/makati_live_snapshots.csv</code>).</li>
     </ul>
   </section>
 
   <section>
     <h2>Data Source</h2>
-    <p><!-- Describe your data source: name, URL, date range, format --></p>
+    <p>
+      Open-Meteo Air Quality History API and Historical Weather API (no API key required) for Makati City, pinned to <code>2026-11-23</code>&ndash;<code>2026-12-23</code> (UTC), stored in <code>data/processed/makati_air_weather_hourly.csv</code>. Observational baseline only&mdash;unmeasured confounders such as traffic counts, wind direction, and construction are not modeled.
+    </p>
   </section>
 
   <footer>
-    Built by <!-- Your Name --> &middot; DEP Data Engineering Open Track 2026 &middot;
-    <a href="https://github.com/<!-- your-username/your-repo -->">GitHub Repo</a>
+    Built by Ab Gacusan &middot; DEP Data Engineering Open Track 2026 &middot;
+    <a href="https://github.com/abgacs/makatiair">GitHub Repo</a>
   </footer>
 
 </body>
