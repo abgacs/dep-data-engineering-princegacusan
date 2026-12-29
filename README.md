@@ -1,6 +1,7 @@
 # MakatiAir Insight
 
-Hourly air quality and weather for Makati City, from data collection to a dashboard.
+End-to-end data pipeline and interactive GitHub Pages dashboard analyzing 744 hours of Makati City air quality and weather (Nov 23 – Dec 23, 2026 UTC).
+Built to explore how weather conditions and time of day shape PM2.5, PM10, and AQI—from Open-Meteo collection to stakeholder insights.
 
 **Live dashboard:** [MakatiAir Insight](https://abgacs.github.io/dep-data-engineering-princegacusan/)
 
