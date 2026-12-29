@@ -9,7 +9,7 @@ def run_sql_queries():
     # 1. Check if processed data exists
     if not os.path.exists(PROCESSED_DATA_PATH):
         print(f"❌ Error: Processed data file not found at {PROCESSED_DATA_PATH}")
-        print("💡 Ensure you run your Week 9/10 transformation script first to generate the processed CSV.")
+        print("💡 Run python scripts/backfill_history.py first.")
         return
 
     # 2. Check if SQL query script exists
@@ -23,7 +23,7 @@ def run_sql_queries():
     # 3. Connect to in-memory SQLite database
     conn = sqlite3.connect(":memory:")
 
-    # Custom SQLite helper function for EXTRACT(HOUR FROM ...) compatibility
+    # SQLite has no EXTRACT, so register EXTRACT_HOUR for queries.sql (returns the UTC hour)
     conn.create_function("EXTRACT_HOUR", 1, lambda ts: int(pd.to_datetime(ts).hour) if pd.notnull(ts) else None)
 
     # Load DataFrame into table

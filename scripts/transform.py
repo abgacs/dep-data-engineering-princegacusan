@@ -1,3 +1,9 @@
+"""Merge live snapshots into data/processed/makati_live_snapshots.csv.
+
+This does not write the historical CSV used by the analysis and dashboard.
+WAQI pollutant values are AQI index numbers, so do not compare them with
+the Open-Meteo concentrations.
+"""
 import os
 import glob
 import json
@@ -229,6 +235,7 @@ def main():
         print(f"✅ Structural dataset saved at {OUTPUT_FILE}")
         return
 
+    # Outer join keeps hours where only one of the two sources reported.
     if not df_waqi.empty and not df_owm.empty:
         df_merged = pd.merge(df_waqi, df_owm, on="observation_timestamp_utc", how="outer")
     elif not df_waqi.empty:

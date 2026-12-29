@@ -24,6 +24,7 @@ end_date_str = "2026-12-23"
 
 print(f"Fetching hourly history from {start_date_str} to {end_date_str} (UTC)...")
 
+# This script produces the dataset behind the notebooks, SQL, KPIs and dashboard.
 # 1. Open-Meteo Air Quality API (hourly PM2.5, PM10, NO2, CO, US AQI)
 aq_url = (
     "https://air-quality-api.open-meteo.com/v1/air-quality"
@@ -68,6 +69,8 @@ df_aq = pd.DataFrame(
 )
 
 # 4. Parse Weather JSON
+# Group WMO weather codes into broad labels. Codes 0-1 are clear, 2-3 cloudy;
+# drizzle and showers count as rain.
 def wmo_to_condition(code) -> str:
     if code in (0, 1):
         return "Clear"
@@ -92,7 +95,9 @@ df_wx = pd.DataFrame(
     }
 )
 
-# 5. Merge on hourly UTC timestamp and save
+# 5. Merge on hourly UTC timestamp and save.
+# Rows missing aqi, pm25 or wind are dropped here, so later completeness checks
+# on those columns cannot detect gaps. Compare the row count with 744 instead.
 df_merged = (
     pd.merge(df_aq, df_wx, on="timestamp_utc", how="inner")
     .dropna(subset=["aqi", "pm25", "wind_speed_mps"])

@@ -2,9 +2,8 @@
 Milestone 5 (Path B) — Reproducible Segmentation, KPI & Stakeholder Brief Pipeline.
 
 Run order:
-    1. python scripts/ingest.py
-    2. python scripts/transform.py
-    3. python scripts/analyze_path_b.py
+    1. python scripts/backfill_history.py
+    2. python scripts/analyze_path_b.py
 """
 
 from pathlib import Path
@@ -45,6 +44,7 @@ def run_path_b_pipeline() -> None:
         n=("aqi", "count"),
         avg_aqi=("aqi", "mean"),
         avg_pm25=("pm25", "mean"),
+        avg_pm10=("pm10", "mean"),
         avg_wind=("wind_speed_mps", "mean"),
     ).to_csv(OUTPUT_DIR / "segment_weather.csv", index=False)
 
@@ -52,6 +52,7 @@ def run_path_b_pipeline() -> None:
         n=("aqi", "count"),
         avg_aqi=("aqi", "mean"),
         avg_pm25=("pm25", "mean"),
+        avg_pm10=("pm10", "mean"),
         avg_wind=("wind_speed_mps", "mean"),
     ).to_csv(OUTPUT_DIR / "segment_time_period.csv", index=False)
 
@@ -59,6 +60,7 @@ def run_path_b_pipeline() -> None:
         n=("aqi", "count"),
         avg_aqi=("aqi", "mean"),
         avg_pm25=("pm25", "mean"),
+        avg_pm10=("pm10", "mean"),
     ).to_csv(OUTPUT_DIR / "segment_wind_regime.csv", index=False)
 
     # 2. Save KPI definitions & latest values
@@ -72,6 +74,14 @@ def run_path_b_pipeline() -> None:
                 "denominator": total_rows,
                 "value": round(((df["pm25"] > 15).sum() / total_rows) * 100, 1) if total_rows else None,
                 "formula": "(hours with pm25 > 15 ug/m3) / (total valid hours) * 100",
+                "target": "< 20%",
+            },
+            {
+                "kpi_name": "Elevated PM10 Rate (%)",
+                "numerator": int((df["pm10"] > 45).sum()),
+                "denominator": total_rows,
+                "value": round(((df["pm10"] > 45).sum() / total_rows) * 100, 1) if total_rows else None,
+                "formula": "(hours with pm10 > 45 ug/m3) / (total valid hours) * 100",
                 "target": "< 20%",
             },
             {
@@ -102,7 +112,7 @@ def run_path_b_pipeline() -> None:
     )
     kpi_df.to_csv(OUTPUT_DIR / "kpi_definitions.csv", index=False)
 
-    print(f"Path B pipeline complete. Saved 4 CSV outputs to {OUTPUT_DIR.resolve()} (n={total_rows}).")
+    print(f"Path B pipeline complete. Saved CSV outputs to {OUTPUT_DIR.resolve()} (n={total_rows}).")
 
 
 if __name__ == "__main__":

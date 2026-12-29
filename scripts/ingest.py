@@ -1,3 +1,8 @@
+"""Collect one live WAQI and OpenWeatherMap snapshot into data/raw/.
+
+Optional: the dashboard and analysis use backfill_history.py instead.
+WAQI pm25/pm10 values are AQI index numbers, not ug/m3.
+"""
 import json
 import os
 import sys

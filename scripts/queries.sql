@@ -1,6 +1,7 @@
 -- =====================================================================
 -- MakatiAir Insight—Analytical Business Queries
 -- Target Schema: makati_air_weather_hourly
+-- Run with: python scripts/run_queries.py (SQLite)
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -46,6 +47,7 @@ ORDER BY avg_pm25_ugm3 DESC;
 
 -- ---------------------------------------------------------------------
 -- Question 3: Which hours of the day experience the highest average air pollution (PM2.5 and PM10) in Makati?
+-- Hours are UTC: add 8 for Manila time.
 -- Identify peak pollution exposure hours during the day to support
 -- public health advisories and urban traffic planning.
 -- ---------------------------------------------------------------------
