@@ -2,7 +2,7 @@
 
 Hourly air quality and weather for Makati City, from data collection to a dashboard.
 
-**Live dashboard:** ADD_PUBLIC_URL_HERE
+**Live dashboard:** (https://abgacs.github.io/dep-data-engineering-princegacusan/)
 
 ## Problem
 How do PM2.5, PM10 and AQI vary with weather and time of day in Makati City, and when were levels lowest?
