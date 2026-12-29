@@ -4,10 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "dashboard/index.html"
-      - "data/processed/makati_live_snapshots.csv" 
-      - ".github/workflows/pages.yml"
-  workflow_dispatch:
+      - "dashboard/**"
 
 permissions:
   contents: read
@@ -15,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -27,18 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stage dashboard and data
-        run: |
-          rm -rf _site
-          mkdir -p _site/data
-          cp -r dashboard/. _site/
-          cp -r data/processed/. _site/data/ # <-- adjust path & fetch path in HTML
-
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dashboard/
 
       - id: deployment
         uses: actions/deploy-pages@v4
