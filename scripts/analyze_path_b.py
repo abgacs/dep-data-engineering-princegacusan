@@ -65,24 +65,29 @@ def run_path_b_pipeline() -> None:
 
     # 2. Save KPI definitions & latest values
     total_rows = len(df)
-    valid_rows = df[["aqi", "pm25", "wind_speed_mps"]].dropna().shape[0]
+    # WHO limits are 24-hour values, so compare them with daily averages (UTC days).
+    daily = df.groupby(df["timestamp_utc"].astype(str).str[:10])[["pm25", "pm10"]].mean()
+    # Count completeness against the hours the window should have, so gaps show up.
+    expected = pd.date_range("2026-11-23", "2026-12-23 23:00", freq="h", tz="UTC")
+    complete = df.dropna(subset=["aqi", "pm25", "pm10", "wind_speed_mps"])
+    valid_rows = int(expected.isin(pd.to_datetime(complete["timestamp_utc"], utc=True)).sum())
     kpi_df = pd.DataFrame(
         [
             {
                 "kpi_name": "Elevated PM2.5 Rate (%)",
-                "numerator": int((df["pm25"] > 15).sum()),
-                "denominator": total_rows,
-                "value": round(((df["pm25"] > 15).sum() / total_rows) * 100, 1) if total_rows else None,
-                "formula": "(hours with pm25 > 15 ug/m3) / (total valid hours) * 100",
-                "target": "< 20%",
+        "numerator": int((daily["pm25"] > 15).sum()),
+        "denominator": len(daily),
+        "value": round((daily["pm25"] > 15).mean() * 100, 1),
+        "formula": "(days with average pm25 > 15 ug/m3) / (days) * 100",
+        "target": "< 20%",
             },
             {
                 "kpi_name": "Elevated PM10 Rate (%)",
-                "numerator": int((df["pm10"] > 45).sum()),
-                "denominator": total_rows,
-                "value": round(((df["pm10"] > 45).sum() / total_rows) * 100, 1) if total_rows else None,
-                "formula": "(hours with pm10 > 45 ug/m3) / (total valid hours) * 100",
-                "target": "< 20%",
+        "numerator": int((daily["pm10"] > 45).sum()),
+        "denominator": len(daily),
+        "value": round((daily["pm10"] > 45).mean() * 100, 1),
+        "formula": "(days with average pm10 > 45 ug/m3) / (days) * 100",
+        "target": "< 20%",
             },
             {
                 "kpi_name": "Good AQI Share (%)",
@@ -93,7 +98,7 @@ def run_path_b_pipeline() -> None:
                 "target": ">= 80%",
             },
             {
-                "kpi_name": "Low-Wind Risk Share (%)",
+                "kpi_name": "Low-Wind Share (%)",
                 "numerator": int((df["wind_speed_mps"] < 3.0).sum()),
                 "denominator": total_rows,
                 "value": round(((df["wind_speed_mps"] < 3.0).sum() / total_rows) * 100, 1) if total_rows else None,
@@ -102,11 +107,11 @@ def run_path_b_pipeline() -> None:
             },
             {
                 "kpi_name": "Data Completeness (%)",
-                "numerator": valid_rows,
-                "denominator": total_rows,
-                "value": round((valid_rows / total_rows) * 100, 1) if total_rows else None,
-                "formula": "(rows with non-null aqi, pm25, wind_speed_mps) / (total rows) * 100",
-                "target": ">= 95%",
+        "numerator": valid_rows,
+        "denominator": len(expected),
+        "value": round(valid_rows / len(expected) * 100, 1),
+        "formula": "(expected hours with aqi, pm25, pm10, wind) / (744 expected hours) * 100",
+        "target": ">= 95%",
             },
         ]
     )

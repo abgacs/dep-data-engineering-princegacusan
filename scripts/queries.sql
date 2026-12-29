@@ -33,6 +33,11 @@ ORDER BY aqi_category;
 -- ---------------------------------------------------------------------
 SELECT 
     weather_condition,
+    CASE
+        WHEN humidity_pct < 70 THEN 'a. Below 70%'
+        WHEN humidity_pct < 85 THEN 'b. 70% to under 85%'
+        ELSE 'c. 85% and above'
+    END AS humidity_band,
     COUNT(*) AS total_observations,
     ROUND(AVG(humidity_pct), 1) AS avg_humidity_pct,
     ROUND(AVG(aqi), 1) AS avg_aqi,
@@ -40,9 +45,8 @@ SELECT
     ROUND(MAX(pm25), 2) AS peak_pm25_ugm3
 FROM makati_air_weather_hourly
 WHERE weather_condition IS NOT NULL
-GROUP BY weather_condition
-HAVING COUNT(*) >= 1
-ORDER BY avg_pm25_ugm3 DESC;
+GROUP BY weather_condition, humidity_band
+ORDER BY weather_condition, humidity_band;
 
 
 -- ---------------------------------------------------------------------
