@@ -2,7 +2,7 @@
 
 Hourly air quality and weather for Makati City, from data collection to a dashboard.
 
-**Live dashboard:** (https://abgacs.github.io/dep-data-engineering-princegacusan/)
+**Live dashboard:** [MakatiAir Insight](https://abgacs.github.io/dep-data-engineering-princegacusan/)
 
 ## Problem
 How do PM2.5, PM10 and AQI vary with weather and time of day in Makati City, and when were levels lowest?
@@ -14,7 +14,7 @@ Makati commuters and residents, local planners and the city government.
 
 ## Data Source
 | Source | Used for | Key needed |
-|---|---|---|
+| --- | --- | --- |
 | Open-Meteo Air Quality and Historical Weather APIs | Analysis and dashboard | No |
 | WAQI and OpenWeatherMap | Optional live snapshots only | Yes |
 
@@ -37,12 +37,20 @@ ingest.py -> data/raw/ -> transform.py -> makati_live_snapshots.csv (optional)
 - `notebooks/02_path_b_stakeholder_analysis.ipynb`: segments, KPIs and stakeholder brief.
 
 Findings for this month:
-- All hours had Good AQI. No hour exceeded 15 µg/m³ PM2.5 or 45 µg/m³ PM10.
-- PM2.5 was lowest around 04:00 and highest around 20:00 Manila time.
-- Rainy and humid hours had lower PM2.5. Warmer and windier hours had higher.
+- All 744 hours had Good AQI (0–50 US scale). No hour exceeded 15 µg/m³ PM2.5 or 45 µg/m³ PM10 (WHO 24-hour reference limits).
+- PM2.5 was lowest around 04:00 and highest around 20:00 Manila time, falling within the 8–10 PM evening rush-hour window (morning rush hour: 8–9 AM).
+- Rainy and humid hours had lower PM2.5. Warmer and windier hours had higher PM2.5.
 
 ## Dashboard
-`dashboard/index.html` shows key numbers, a daily map with a health rating, trends, segment comparisons and suggested actions. The map marks one estimate point, not differences within the city. It needs an internet connection for map tiles.
+`dashboard/index.html` is deployed via GitHub Actions to GitHub Pages and displays 5 KPI cards, an interactive Leaflet/OpenStreetMap daily map with a date picker and health rating, trend charts with WHO reference lines, weather/time segment comparisons, and suggested actions. The map marks one estimate point (`14.5547, 121.0244`), not differences within the city, and requires an internet connection for map tiles.
+
+## Repository Structure
+- `dashboard/index.html` — interactive web dashboard deployed to GitHub Pages
+- `data/` — raw/processed datasets and `data_dictionary.md`
+- `docs/` — dashboard wireframe and stakeholder brief
+- `notebooks/` — EDA and Path B stakeholder analysis notebooks
+- `output/` — exported CSV summaries (rewritten by Notebook 02)
+- `scripts/` — backfill, ingestion, transformation, query, and build scripts
 
 ## How To Run
 From the repo root, with Python 3:
@@ -64,6 +72,7 @@ Assumptions:
 - One coordinate represents Makati City.
 - AQI of 0-50 means Good (US scale).
 - WHO 24-hour limits are used as a reference for hourly values.
+- Static KPI labels and stakeholder copy in `dashboard/index.html` are hardcoded rather than dynamically templated.
 
 Limits:
 - One month of one season, so results may not apply to other months.
